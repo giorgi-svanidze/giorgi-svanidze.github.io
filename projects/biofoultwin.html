@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="BioFoulTwin, an independent computational engineering project by Giorgi Svanidze exploring reverse osmosis membrane fouling.">
+
+    <title>BioFoulTwin | Giorgi Svanidze</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/research.css">
+
+    <style>
+
+        .bf-hero {
+            background: #102638;
+            color: white;
+            padding: 65px 45px;
+            border-radius: 12px;
+            margin-block: 45px;
+        }
+
+        .bf-hero h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            letter-spacing: -0.045em;
+            margin-bottom: 18px;
+        }
+
+        .bf-hero h2 {
+            font-size: clamp(1.5rem, 3vw, 2.3rem);
+            font-weight: 500;
+            color: #C1D7E0;
+            max-width: 750px;
+        }
+
+        .bf-hero .eyebrow {
+            color: #5EEAD4;
+        }
+
+        .bf-description {
+            max-width: 740px;
+            color: #B6CCD8;
+            font-size: 1.05rem;
+        }
+
+        .bf-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            border-top: 1px solid #345161;
+            padding-top: 25px;
+            margin-top: 35px;
+        }
+
+        .bf-metrics strong {
+            display: block;
+            font-size: 2.3rem;
+            color: #5EEAD4;
+            letter-spacing: -0.04em;
+        }
+
+        .bf-metrics small {
+            color: #B6CCD8;
+        }
+
+        .bf-primary {
+            background: #5EEAD4;
+            color: #102638;
+        }
+
+        .bf-secondary {
+            border: 1px solid #577381;
+            color: white;
+        }
+
+        .bf-disclaimer {
+            font-size: 0.78rem;
+            color: #B6CCD8;
+            margin-top: 22px;
+            margin-bottom: 0;
+        }
+
+        .bf-workflow {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 35px;
+        }
+
+        .bf-step {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 7px;
+            min-width: 0;
+        }
+
+        .bf-step span {
+            color: var(--accent);
+            font-size: 0.75rem;
+        }
+
+        .bf-step h3 {
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        .bf-step p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .bf-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            margin-top: 35px;
+        }
+
+        .bf-gallery figure {
+            margin: 0;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .bf-gallery a {
+            display: block;
+            overflow: hidden;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: white;
+        }
+
+        .bf-gallery img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+        }
+
+        .bf-gallery figcaption {
+            padding: 16px 0;
+        }
+
+        .bf-gallery h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .bf-gallery p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .bf-findings {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-block: 35px;
+        }
+
+        .bf-result {
+            border: 1px solid var(--border);
+            background: white;
+            padding: 25px;
+            border-radius: 7px;
+        }
+
+        .bf-result strong {
+            display: block;
+            color: var(--dark);
+            font-size: 2rem;
+            letter-spacing: -0.04em;
+        }
+
+        .bf-result h3 {
+            font-size: 1.05rem;
+            margin-top: 15px;
+        }
+
+        .bf-result p {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .bf-limitations {
+            border-left: 3px solid var(--accent);
+            background: #E4EAE0;
+            padding: 25px;
+            margin-top: 35px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .bf-limitations p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 900px) {
+
+            .bf-workflow {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .bf-findings {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .bf-hero {
+                padding: 35px 22px;
+                margin-block: 25px;
+            }
+
+            .bf-metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .bf-gallery,
+            .bf-workflow {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+        }
+
+    </style>
+
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="nav-container">
+
+        <a href="../" class="brand"
+           style="font-size:1.2rem;letter-spacing:-0.03em;">
+            Giorgi Svanidze<span>.</span>
+        </a>
+
+        <a href="../#projects" class="back-link">
+            ← Back to projects
+        </a>
+
+    </div>
+
+</header>
+
+<main>
+
+<div class="container">
+
+    <section class="bf-hero">
+
+        <p class="eyebrow">
+            INDEPENDENT COMPUTATIONAL PROJECT · 2026
+        </p>
+
+        <h1>BioFoulTwin</h1>
+
+        <h2>
+            From microbial attachment
+            to engineering decisions.
+        </h2>
+
+        <p class="bf-description">
+            A physics-informed computational exploration
+            of reverse osmosis membrane fouling,
+            early-warning detection, performance
+            forecasting, and cleaning optimization.
+        </p>
+
+        <div class="bf-metrics">
+
+            <div>
+                <strong>20</strong>
+                <small>Virtual RO units</small>
+            </div>
+
+            <div>
+                <strong>900</strong>
+                <small>Synthetic stress-test cases</small>
+            </div>
+
+            <div>
+                <strong>101</strong>
+                <small>Cleaning policy configurations</small>
+            </div>
+
+            <div>
+                <strong>18</strong>
+                <small>Automated regression tests</small>
+            </div>
+
+        </div>
+
+        <div class="button-group">
+
+            <a href="https://biofoultwin.streamlit.app/"
+               class="button bf-primary"
+               target="_blank" rel="noopener">
+                Launch application ↗
+            </a>
+
+            <a href="https://github.com/giorgi-svanidze/BioFoulTwin"
+               class="button bf-secondary"
+               target="_blank" rel="noopener">
+                View source code ↗
+            </a>
+
+        </div>
+
+        <p class="bf-disclaimer">
+            Independent research prototype.
+            All operating data are synthetic.
+            Not experimentally validated.
+        </p>
+
+    </section>
+
+</div>
+
+<section class="section container">
+
+    <p class="eyebrow">01 / MOTIVATION</p>
+
+    <h2>Why I built this.</h2>
+
+    <div class="prose" style="max-width:850px;">
+
+        <p>
+            During my research at SCELSE in Singapore,
+            I spent a lot of time thinking about how
+            bacteria attach to surfaces and how
+            material chemistry influences this process.
+        </p>
+
+        <p>
+            I became curious about what happens when
+            microbial attachment becomes an engineering
+            problem. Reverse osmosis membranes seemed
+            like an interesting system to explore
+            because fouling can affect water production,
+            hydraulic resistance, and operating costs.
+        </p>
+
+        <p>
+            I started BioFoulTwin as an independent
+            project to connect my interests in
+            microbiology, chemical engineering,
+            process control, and computational modeling.
+        </p>
+
+        <p>
+            I wanted to understand whether relatively
+            simple operating measurements could help
+            identify deterioration earlier, predict
+            future membrane performance, and explore
+            better-informed cleaning strategies.
+        </p>
+
+    </div>
+
+    <a href="../research/scelse.html"
+       class="button secondary">
+        Read about my SCELSE research →
+    </a>
+
+</section>
+
+<section class="section section-tinted">
+
+    <div class="container">
+
+        <p class="eyebrow">02 / TECHNICAL APPROACH</p>
+
+        <h2>Connecting biology and process engineering.</h2>
+
+        <div class="bf-workflow">
+
+            <article class="bf-step">
+                <span>01</span>
+                <h3>Biological growth</h3>
+                <p>
+                    Simplified mathematical modeling
+                    of biofilm accumulation.
+                </p>
+            </article>
+
+            <article class="bf-step">
+                <span>02</span>
+                <h3>Membrane performance</h3>
+                <p>
+                    Connecting fouling resistance
+                    with flux and pressure behavior.
+                </p>
+            </article>
+
+            <article class="bf-step">
+                <span>03</span>
+                <h3>Anomaly detection</h3>
+                <p>
+                    CUSUM monitoring and
+                    Isolation Forest benchmarking.
+                </p>
+            </article>
+
+            <article class="bf-step">
+                <span>04</span>
+                <h3>Predictive twin</h3>
+                <p>
+                    Mechanistic and adaptive
+                    performance forecasting.
+                </p>
+            </article>
+
+            <article class="bf-step">
+                <span>05</span>
+                <h3>Optimization</h3>
+                <p>
+                    Comparing simulated cleaning
+                    strategies and economic losses.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="tags" style="margin-top:30px;">
+
+            <span>Python</span>
+            <span>NumPy</span>
+            <span>SciPy</span>
+            <span>Pandas</span>
+            <span>scikit-learn</span>
+            <span>Streamlit</span>
+            <span>Plotly</span>
+            <span>GitHub Actions</span>
+            <span>pytest</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section container">
+
+    <p class="eyebrow">03 / APPLICATION</p>
+
+    <h2>Inside BioFoulTwin.</h2>
+
+    <p class="research-intro">
+        I built an interactive seven-page application
+        to make the computational experiments accessible
+        beyond the underlying Python scripts.
+        Click any screenshot to view it at full size.
+    </p>
+
+    <div class="bf-gallery">
+
+        <figure>
+
+            <a href="../assets/images/biofoultwin/home.png"
+               target="_blank" rel="noopener">
+
+                <img src="../assets/images/biofoultwin/home.png"
+                     alt="BioFoulTwin project homepage"
+                     loading="lazy">
+
+            </a>
+
+            <figcaption>
+                <h3>Project Home</h3>
+                <p>
+                    An overview of the platform,
+                    computational experiments,
+                    and research findings.
+                </p>
+            </figcaption>
+
+        </figure>
+
+        <figure>
+
+            <a href="../assets/images/biofoultwin/fleet.png"
+               target="_blank" rel="noopener">
+
+                <img src="../assets/images/biofoultwin/fleet.png"
+                     alt="Simulated reverse osmosis fleet monitoring"
+                     loading="lazy">
+
+            </a>
+
+            <figcaption>
+                <h3>Fleet Monitoring</h3>
+                <p>
+                    Interactive monitoring of
+                    membrane performance across
+                    20 simulated RO units.
+                </p>
+            </figcaption>
+
+        </figure>
+
+        <figure>
+
+            <a href="../assets/images/biofoultwin/forecast.png"
+               target="_blank" rel="noopener">
+
+                <img src="../assets/images/biofoultwin/forecast.png"
+                     alt="Mechanistic and adaptive membrane performance forecasts"
+                     loading="lazy">
+
+            </a>
+
+            <figcaption>
+                <h3>Predictive Twin</h3>
+                <p>
+                    Comparing conditional forecasts
+                    using measurements available
+                    at a selected operating day.
+                </p>
+            </figcaption>
+
+        </figure>
+
+        <figure>
+
+            <a href="../assets/images/biofoultwin/optimizer.png"
+               target="_blank" rel="noopener">
+
+                <img src="../assets/images/biofoultwin/optimizer.png"
+                     alt="Membrane cleaning policy economic optimizer"
+                     loading="lazy">
+
+            </a>
+
+            <figcaption>
+                <h3>Cleaning Optimization</h3>
+                <p>
+                    Exploring cleaning policies
+                    under adjustable operating
+                    and economic assumptions.
+                </p>
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
+
+<section class="section section-tinted">
+
+    <div class="container">
+
+        <p class="eyebrow">04 / COMPUTATIONAL FINDINGS</p>
+
+        <h2>What the simulations revealed.</h2>
+
+        <div class="bf-findings">
+
+            <article class="bf-result">
+
+                <strong>10 days</strong>
+
+                <h3>Median early-warning lead time</h3>
+
+                <p>
+                    Calibrated CUSUM detection
+                    relative to conventional benchmarks
+                    in the simplified synthetic
+                    biofouling test cases.
+                </p>
+
+            </article>
+
+            <article class="bf-result">
+
+                <strong>3.58 days</strong>
+
+                <h3>Adaptive forecast timing error</h3>
+
+                <p>
+                    Mean absolute threshold timing
+                    error for matched predicted
+                    and observed threshold crossings.
+                    Missed crossings are evaluated separately.
+                </p>
+
+            </article>
+
+            <article class="bf-result">
+
+                <strong>6.83%</strong>
+
+                <h3>Modeled economic loss reduction</h3>
+
+                <p>
+                    Lowest-cost tested cleaning policy
+                    relative to the conventional policy
+                    under the default illustrative assumptions.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="prose" style="max-width:850px;">
+
+            <h3>The most interesting result was a limitation.</h3>
+
+            <p>
+                Detecting abnormal membrane performance
+                was considerably easier than identifying
+                its underlying cause.
+            </p>
+
+            <p>
+                When I expanded the synthetic experiments
+                to include mineral scaling, channel
+                blockage, sensor drift, and mixed fouling,
+                I found that different mechanisms could
+                generate similar operating signals.
+            </p>
+
+            <p>
+                This highlighted the limitations of
+                relying on flux and pressure measurements
+                alone to identify biological fouling.
+            </p>
+
+        </div>
+
+        <div class="bf-limitations">
+
+            <h3>Important limitations</h3>
+
+            <p>
+                All results come from synthetic simulations.
+                Model parameters have not been calibrated
+                against experimental membrane data.
+            </p>
+
+            <p>
+                The forecasting models can miss threshold
+                crossings, and the diagnostic methods
+                cannot reliably distinguish biological
+                fouling from other mechanisms.
+            </p>
+
+            <p>
+                The economic results assume idealized
+                physical-state information and do not
+                establish real-world savings or savings
+                attributable to early-warning detection.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section container">
+
+    <p class="eyebrow">05 / REFLECTION</p>
+
+    <h2>What I learned by building it.</h2>
+
+    <div class="prose" style="max-width:850px;">
+
+        <p>
+            BioFoulTwin gave me the opportunity to bring
+            together concepts from different parts of
+            my chemical engineering education and
+            research experience.
+        </p>
+
+        <p>
+            Building the project also taught me how
+            important it is to distinguish a model
+            that behaves as expected from one that
+            can actually explain experimental observations.
+        </p>
+
+        <p>
+            I would love to continue exploring these
+            questions through experimental validation,
+            additional biological measurements, and
+            more realistic membrane operating conditions.
+        </p>
+
+        <p>
+            For now, it is a project that reflects
+            my curiosity about biological interfaces
+            and the potential of computational tools
+            to complement experimental research.
+        </p>
+
+    </div>
+
+    <div class="button-group">
+
+        <a href="https://biofoultwin.streamlit.app/"
+           class="button primary"
+           target="_blank" rel="noopener">
+            Explore the live application ↗
+        </a>
+
+        <a href="https://github.com/giorgi-svanidze/BioFoulTwin"
+           class="button secondary"
+           target="_blank" rel="noopener">
+            Source code and methodology ↗
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <p>© 2026 Giorgi Svanidze</p>
+
+        <a href="../">Back to homepage ↑</a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

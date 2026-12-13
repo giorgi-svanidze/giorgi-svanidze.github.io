@@ -1,0 +1,25 @@
+
+/assets/images/journey/georgia/telavi.jpeg
+
+# macOS system files
+.DS_Store
+.AppleDouble
+._*
+
+# Local backups
+*.bak
+*.backup
+*.tmp
+*.swp
+
+# Private configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Photograph awaiting publication permission
+/assets/images/journey/georgia/telavi.jpeg
+
+
+/assets/images/scelse/Semakau.HEIC

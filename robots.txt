@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giorgi-svanidze.github.io/sitemap.xml

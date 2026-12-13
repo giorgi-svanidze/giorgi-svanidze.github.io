@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="GoGreen, a collaborative chemical engineering design project integrating automated paint blending, optical sensing, mathematical modeling and LabVIEW feedback control.">
+
+    <title>GoGreen | Giorgi Svanidze</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+
+        .gg-hero {
+            margin: 40px auto;
+            padding: 50px;
+            background: #173E38;
+            color: white;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        .gg-hero .eyebrow {
+            color: #B0D2C3;
+        }
+
+        .gg-hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr)
+                                   minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .gg-hero h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            letter-spacing: -0.055em;
+            line-height: 1.1;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .gg-hero h1 span {
+            color: #A8D5A2;
+        }
+
+        .gg-hero h2 {
+            font-size: 1.7rem;
+            color: #D5E4DC;
+            line-height: 1.4;
+        }
+
+        .gg-hero p:not(.eyebrow) {
+            color: #D5E4DC;
+            line-height: 1.8;
+        }
+
+        .gg-hero figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .gg-hero img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: 310px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .gg-hero figcaption {
+            color: #B0D2C3;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .gg-meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            border-top: 1px solid #52766C;
+            margin-top: 35px;
+            padding-top: 25px;
+        }
+
+        .gg-meta strong {
+            display: block;
+            color: #A8D5A2;
+            font-size: 1.6rem;
+        }
+
+        .gg-meta small {
+            color: #D5E4DC;
+        }
+
+        .gg-copy {
+            max-width: 850px;
+        }
+
+        .gg-colors {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            max-width: 540px;
+            margin: 40px auto;
+        }
+
+        .gg-swatch {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+            padding: 26px 8px;
+            border-radius: 7px;
+            color: #173E38;
+            font-weight: 600;
+        }
+
+        .gg-figure {
+            width: 100%;
+            max-width: 920px;
+            margin: 35px auto;
+            box-sizing: border-box;
+        }
+
+        .gg-figure img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+            border: 1px solid #DCE3DD;
+            border-radius: 8px;
+            background: white;
+            box-sizing: border-box;
+        }
+
+        .gg-figure a {
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .gg-figure figcaption {
+            color: #586B68;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .gg-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .gg-card {
+            background: white;
+            border: 1px solid #DCE3DD;
+            border-radius: 8px;
+            padding: 28px;
+            min-width: 0;
+        }
+
+        .gg-card small {
+            color: #37766C;
+            font-weight: 600;
+        }
+
+        .gg-card h3 {
+            font-size: 1.3rem;
+            color: #173E38;
+            margin-top: 15px;
+        }
+
+        .gg-card p {
+            color: #586B68;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .gg-model {
+            background: white;
+            border: 1px solid #DCE3DD;
+            border-radius: 8px;
+            padding: 35px;
+            margin: 35px 0;
+        }
+
+        .gg-equation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-family: Georgia, serif;
+            font-size: clamp(1rem, 2.5vw, 1.7rem);
+            color: #173E38;
+            padding: 30px 5px;
+        }
+
+        .gg-fraction {
+            display: inline-flex;
+            flex-direction: column;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .gg-numerator {
+            border-bottom: 1.5px solid currentColor;
+            padding: 6px 12px;
+        }
+
+        .gg-denominator {
+            padding: 6px 12px;
+        }
+
+        .gg-variables {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        .gg-variables td {
+            border-top: 1px solid #DCE3DD;
+            padding: 15px 10px;
+            color: #586B68;
+        }
+
+        .gg-variables td:first-child {
+            color: #173E38;
+            font-family: Georgia, serif;
+            font-size: 1.2rem;
+            width: 20%;
+        }
+
+        .gg-note {
+            background: #E4EBE0;
+            border-left: 3px solid #37766C;
+            border-radius: 0 8px 8px 0;
+            padding: 28px;
+            margin-top: 30px;
+        }
+
+        .gg-note p {
+            color: #586B68;
+            line-height: 1.8;
+        }
+
+        .gg-team {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin: 35px 0;
+        }
+
+        .gg-member {
+            border-top: 2px solid #A9BDB0;
+            padding-top: 20px;
+            min-width: 0;
+        }
+
+        .gg-member strong {
+            display: block;
+            color: #173E38;
+            font-size: 1.1rem;
+        }
+
+        .gg-member small {
+            color: #586B68;
+        }
+
+        .gg-thanks {
+            background: #E4EBE0;
+            border-radius: 8px;
+            padding: 35px;
+            margin-top: 40px;
+        }
+
+        .gg-thanks p {
+            max-width: 800px;
+            color: #586B68;
+            line-height: 1.85;
+        }
+
+        .gg-back {
+            color: #37766C;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 800px) {
+
+            .gg-hero {
+                padding: 28px;
+                margin: 25px auto;
+            }
+
+            .gg-hero-grid,
+            .gg-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .gg-hero img {
+                height: 250px;
+            }
+
+            .gg-meta {
+                gap: 12px;
+            }
+
+            .gg-meta strong {
+                font-size: 1.15rem;
+            }
+
+            .gg-colors {
+                gap: 8px;
+            }
+
+            .gg-model,
+            .gg-note,
+            .gg-thanks {
+                padding: 22px;
+            }
+
+            .gg-team {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+        }
+
+    </style>
+
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="nav-container">
+
+        <a href="../" class="brand"
+           style="font-size:1.2rem;letter-spacing:-0.03em;">
+            Giorgi Svanidze<span>.</span>
+        </a>
+
+        <a href="../#projects" class="gg-back">
+            ← Back to projects
+        </a>
+
+    </div>
+
+</header>
+
+<main>
+
+<section class="container gg-hero">
+
+    <div class="gg-hero-grid">
+
+        <div>
+
+            <p class="eyebrow">
+                ENGINEERING DESIGN · ECHE 367 · FALL 2026
+            </p>
+
+            <h1>Go<span>Green.</span></h1>
+
+            <h2>Automated paint color control.</h2>
+
+            <p>
+                A collaborative chemical engineering
+                project integrating mathematical modeling,
+                physical hardware, optical sensing,
+                and LabVIEW feedback control to
+                automate paint blending.
+            </p>
+
+            <p style="font-size:0.85rem;">
+                Case Western Reserve University · Team 8
+            </p>
+
+        </div>
+
+        <figure>
+
+            <a href="../assets/images/projects/gogreen/system.jpg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/projects/gogreen/system.jpg"
+                    alt="Our assembled GoGreen paint mixing system">
+
+            </a>
+
+            <figcaption>
+                Our laboratory-scale engineering system.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="gg-meta">
+
+        <div>
+            <strong>RGB</strong>
+            <small>Optical sensing</small>
+        </div>
+
+        <div>
+            <strong>PID</strong>
+            <small>Control framework</small>
+        </div>
+
+        <div>
+            <strong>LabVIEW</strong>
+            <small>Control implementation</small>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section container">
+
+    <p class="eyebrow">
+        01 / THE ENGINEERING CHALLENGE
+    </p>
+
+    <h2>Making green, automatically.</h2>
+
+    <div class="prose gg-copy">
+
+        <p>
+            How can we automate the blending of two
+            different paints to achieve a desired shade?
+        </p>
+
+        <p>
+            As part of our Process Control course,
+            my teammates and I developed a laboratory-scale
+            paint blending system designed to maintain
+            a target green color by adjusting the
+            addition of blue and yellow paint based
+            on optical sensor feedback.
+        </p>
+
+        <p>
+            Rather than repeatedly adjusting the paint
+            mixture manually, our objective was to
+            integrate measurements, mathematical
+            modeling, and feedback control into
+            an automated physical system.
+        </p>
+
+    </div>
+
+    <div class="gg-colors">
+
+        <div class="gg-swatch"
+             style="background:#F3DF7B;">
+            Yellow
+        </div>
+
+        <strong>+</strong>
+
+        <div class="gg-swatch"
+             style="background:#A7C1DF;">
+            Blue
+        </div>
+
+        <strong>→</strong>
+
+        <div class="gg-swatch"
+             style="background:#A8CFAD;">
+            Green
+        </div>
+
+    </div>
+
+    <div class="gg-note">
+
+        <h3>Why paint blending?</h3>
+
+        <p>
+            The motivation behind GoGreen was to
+            explore how automated color control
+            could improve consistency while reducing
+            unnecessary material additions and waste.
+        </p>
+
+        <p>
+            These were design objectives rather than
+            experimentally quantified environmental
+            or economic benefits.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="section section-tinted">
+
+    <div class="container">
+
+        <p class="eyebrow">
+            02 / SYSTEM ARCHITECTURE
+        </p>
+
+        <h2>From paint reservoirs to feedback control.</h2>
+
+        <figure class="gg-figure">
+
+            <a href="../assets/images/projects/gogreen/schematic.png"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/projects/gogreen/schematic.png"
+                    alt="GoGreen system schematic showing paint flow, recirculation and control signals"
+                    loading="lazy">
+
+            </a>
+
+            <figcaption>
+                System schematic showing material flow,
+                mixing, optical measurement,
+                recirculation, and feedback control.
+                Click to enlarge.
+            </figcaption>
+
+        </figure>
+
+        <div class="gg-grid">
+
+            <article class="gg-card">
+
+                <small>01 / MATERIAL HANDLING</small>
+
+                <h3>Paint delivery</h3>
+
+                <p>
+                    Separate reservoirs and feed pumps
+                    introduce blue and yellow paint
+                    into a common mixing vessel.
+                </p>
+
+            </article>
+
+            <article class="gg-card">
+
+                <small>02 / MIXING</small>
+
+                <h3>Fluid circulation</h3>
+
+                <p>
+                    A static mixer, circulation pump,
+                    and return pathway promote mixing
+                    and allow repeated optical measurements.
+                </p>
+
+            </article>
+
+            <article class="gg-card">
+
+                <small>03 / MEASUREMENT</small>
+
+                <h3>RGB sensing</h3>
+
+                <p>
+                    A shielded RGB sensor measures the
+                    circulating paint while limiting
+                    interference from ambient light.
+                </p>
+
+            </article>
+
+            <article class="gg-card">
+
+                <small>04 / CONTROL</small>
+
+                <h3>Corrective dosing</h3>
+
+                <p>
+                    The LabVIEW controller uses
+                    the measured sensor response
+                    and target setpoint to guide
+                    corrective paint addition.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section container">
+
+    <p class="eyebrow">
+        03 / MATHEMATICAL PROCESS MODEL
+    </p>
+
+    <h2>Describing the dynamics of mixing.</h2>
+
+    <div class="prose gg-copy">
+
+        <p>
+            To represent the process mathematically,
+            we developed a simplified dynamic model
+            based on a well-mixed vessel.
+        </p>
+
+        <p>
+            The model describes the evolution of
+            the red-channel sensor response as a
+            function of paint feed rates, feed
+            sensitivity parameters, and mixing volume.
+        </p>
+
+    </div>
+
+    <div class="gg-model">
+
+        <p class="eyebrow">
+            DYNAMIC PROCESS MODEL
+        </p>
+
+        <div class="gg-equation">
+
+            <span class="gg-fraction">
+
+                <span class="gg-numerator">
+                    dR
+                </span>
+
+                <span class="gg-denominator">
+                    dt
+                </span>
+
+            </span>
+
+            <span>=</span>
+
+            <span class="gg-fraction">
+
+                <span class="gg-numerator">
+                    Q<sub>B</sub>x<sub>B</sub>
+                    + Q<sub>Y</sub>x<sub>Y</sub>
+                    − R(Q<sub>B</sub> + Q<sub>Y</sub>)
+                </span>
+
+                <span class="gg-denominator">
+                    V
+                </span>
+
+            </span>
+
+        </div>
+
+        <table class="gg-variables">
+
+            <tbody>
+
+                <tr>
+                    <td>R</td>
+                    <td>Red-channel RGB sensor reading</td>
+                </tr>
+
+                <tr>
+                    <td>Q<sub>B</sub></td>
+                    <td>Blue paint flow rate</td>
+                </tr>
+
+                <tr>
+                    <td>Q<sub>Y</sub></td>
+                    <td>Yellow paint flow rate</td>
+                </tr>
+
+                <tr>
+                    <td>x<sub>B</sub></td>
+                    <td>Blue paint sensitivity parameter</td>
+                </tr>
+
+                <tr>
+                    <td>x<sub>Y</sub></td>
+                    <td>Yellow paint sensitivity parameter</td>
+                </tr>
+
+                <tr>
+                    <td>V</td>
+                    <td>Effective mixing volume</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="gg-note">
+
+        <h3>Model assumptions and limitations</h3>
+
+        <p>
+            The model treats the red-channel response
+            as a composition-like variable within
+            a simplified, well-mixed process.
+        </p>
+
+        <p>
+            Real paint blending may involve nonlinear
+            optical behavior, imperfect mixing,
+            transport delays, and sensor variability.
+            A single RGB channel is therefore a
+            practical control proxy rather than
+            a complete description of color.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="section section-tinted">
+
+    <div class="container">
+
+        <p class="eyebrow">
+            04 / CONTROL IMPLEMENTATION
+        </p>
+
+        <h2>Connecting hardware and software.</h2>
+
+        <div class="prose gg-copy">
+
+            <p>
+                We developed a LabVIEW interface
+                to monitor optical measurements,
+                specify the target red-channel value,
+                adjust operating parameters, and
+                coordinate the physical equipment.
+            </p>
+
+            <p>
+                The interface includes setpoint
+                and tolerance settings, mixing
+                durations, pump and valve controls,
+                PID parameters, and monitoring charts.
+            </p>
+
+        </div>
+
+        <figure class="gg-figure">
+
+            <a href="../assets/images/projects/gogreen/front-panel.png"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/projects/gogreen/front-panel.png"
+                    alt="GoGreen LabVIEW front panel"
+                    loading="lazy">
+
+            </a>
+
+            <figcaption>
+                LabVIEW front panel displaying process
+                controls, sensor measurements, controller
+                settings, and monitoring charts.
+                Click to enlarge.
+            </figcaption>
+
+        </figure>
+
+        <h3>State machine architecture</h3>
+
+        <div class="prose gg-copy">
+
+            <p>
+                Our LabVIEW program uses a state
+                machine architecture to organize
+                the stages of operation and
+                coordinate hardware actions
+                with the control logic.
+            </p>
+
+            <p>
+                This structure supports the sequencing
+                of mixing, measurement, corrective
+                dosing, and output operations.
+            </p>
+
+        </div>
+
+        <figure class="gg-figure">
+
+            <a href="../assets/images/projects/gogreen/state-machine.png"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/projects/gogreen/state-machine.png"
+                    alt="GoGreen LabVIEW state machine programming diagram"
+                    loading="lazy">
+
+            </a>
+
+            <figcaption>
+                A view of the LabVIEW state machine
+                implementation. Click to inspect
+                the diagram at its original resolution.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
+
+<section class="section container">
+
+    <p class="eyebrow">
+        05 / PRACTICAL ENGINEERING
+    </p>
+
+    <h2>What the classroom doesn't always teach you.</h2>
+
+    <div class="prose gg-copy">
+
+        <p>
+            Building a physical control system
+            involves much more than designing
+            a controller on paper.
+        </p>
+
+        <p>
+            Hardware assembly, tubing connections,
+            fluid handling, optical measurements,
+            and software integration introduced
+            practical engineering challenges
+            throughout the project.
+        </p>
+
+        <p>
+            Working through these challenges gave
+            me a greater appreciation for the
+            relationship between mathematical models,
+            experimental systems, and practical
+            control implementation.
+        </p>
+
+        <p>
+            It also taught me the importance of
+            iteration, troubleshooting, and
+            collaboration when working with
+            interconnected physical and
+            computational systems.
+        </p>
+
+    </div>
+
+    <div class="tags">
+
+        <span>LabVIEW</span>
+        <span>Feedback control</span>
+        <span>PID</span>
+        <span>Dynamic modeling</span>
+        <span>State machines</span>
+        <span>Instrumentation</span>
+        <span>RGB sensing</span>
+        <span>Hardware integration</span>
+
+    </div>
+
+</section>
+
+<section class="section section-tinted">
+
+    <div class="container">
+
+        <p class="eyebrow">
+            06 / PROJECT COMMUNICATION
+        </p>
+
+        <h2>GoGreen at a glance.</h2>
+
+        <div class="prose gg-copy">
+
+            <p>
+                Our team prepared this project overview
+                to communicate the engineering objective,
+                proposed process architecture,
+                mathematical model, and motivation
+                behind the system.
+            </p>
+
+        </div>
+
+        <figure class="gg-figure">
+
+            <a href="../assets/images/projects/gogreen/poster.png"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="../assets/images/projects/gogreen/poster.png"
+                    alt="GoGreen Team 8 project overview poster"
+                    loading="lazy">
+
+            </a>
+
+            <figcaption>
+                GoGreen project overview poster.
+                ECHE 367, Fall 2026.
+                Click to view the full-resolution poster.
+                The poster shows a simplified
+                representation of the process.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
+
+<section class="section container">
+
+    <p class="eyebrow">
+        07 / THE TEAM
+    </p>
+
+    <h2>Engineering is a team effort.</h2>
+
+    <div class="gg-team">
+
+        <div class="gg-member">
+            <strong>Casey Schilf</strong>
+            <small>Team 8</small>
+        </div>
+
+        <div class="gg-member">
+            <strong>Diana Ghanem</strong>
+            <small>Team 8</small>
+        </div>
+
+        <div class="gg-member">
+            <strong>Giorgi Svanidze</strong>
+            <small>Team 8</small>
+        </div>
+
+    </div>
+
+    <div class="prose gg-copy">
+
+        <p>
+            GoGreen was a genuinely collaborative
+            project. All three of us contributed
+            to system design, LabVIEW programming,
+            testing, and troubleshooting.
+        </p>
+
+        <p>
+            Casey and I took on much of the
+            physical system assembly, while Diana
+            contributed extensively to the LabVIEW
+            implementation. We worked together
+            across both the hardware and software
+            aspects of the project.
+        </p>
+
+        <p>
+            I particularly enjoyed bringing together
+            the physical equipment and the
+            computational control implementation,
+            and seeing how the different pieces
+            of the system interacted.
+        </p>
+
+    </div>
+
+    <div class="gg-thanks">
+
+        <p class="eyebrow">
+            A LITTLE THANK YOU
+        </p>
+
+        <h2>The people behind the project.</h2>
+
+        <p>
+            Thank you to Casey and Diana for all
+            the time, effort, patience, and
+            teamwork that went into GoGreen.
+        </p>
+
+        <p>
+            We are especially grateful to
+            <strong>Craig</strong> for his enormous
+            support throughout the project,
+            and to <strong>Dr. Martin and Aaron</strong>
+            for their guidance, encouragement,
+            and support.
+        </p>
+
+        <a href="../acknowledgments.html"
+           class="button secondary">
+            A little thank you ♡
+        </a>
+
+    </div>
+
+    <div class="button-group"
+         style="margin-top:30px;">
+
+        <a href="../#projects"
+           class="button secondary">
+            ← Back to projects
+        </a>
+
+        <a href="biofoultwin.html"
+           class="button secondary">
+            Explore BioFoulTwin →
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <p>© 2026 Giorgi Svanidze</p>
+
+        <a href="../">Back to homepage ↑</a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

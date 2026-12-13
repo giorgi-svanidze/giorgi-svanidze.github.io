@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="A personal journey through Georgia, Armenia, the United States, and Singapore.">
+
+    <title>My Journey | Giorgi Svanidze</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .journey-page {
+            width: min(1080px, 88%);
+            margin: 0 auto;
+        }
+
+        .journey-page * {
+            box-sizing: border-box;
+        }
+
+        .journey-intro {
+            max-width: 850px;
+            padding: 85px 0 45px;
+        }
+
+        .journey-intro h1 {
+            font-size: clamp(2.8rem, 6vw, 5.2rem);
+            letter-spacing: -0.045em;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .journey-page p:not(.eyebrow) {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: #586B68;
+        }
+
+        .journey-route {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            padding: 25px 0 40px;
+        }
+
+        .journey-stop {
+            border-top: 2px solid #A9BDB0;
+            padding-top: 20px;
+            min-width: 0;
+        }
+
+        .journey-stop a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .journey-stop a:hover {
+            color: #37766C;
+        }
+
+        .journey-flag {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .journey-stop strong {
+            display: block;
+            font-size: 1rem;
+        }
+
+        .journey-stop small {
+            color: #586B68;
+            font-size: 0.8rem;
+        }
+
+        .journey-chapter {
+            padding: 60px 0;
+            border-top: 1px solid #DCE3DD;
+            scroll-margin-top: 110px;
+        }
+
+        .journey-chapter h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.2;
+            letter-spacing: -0.035em;
+            margin-bottom: 28px;
+        }
+
+        .journey-copy {
+            max-width: 780px;
+        }
+
+        .journey-home-note {
+            background: #E4EBE0;
+            padding: 38px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .journey-home-note span {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 2rem;
+            color: #173E38;
+            margin-bottom: 12px;
+        }
+
+        .journey-home-note p {
+            margin-bottom: 0;
+        }
+
+        .journey-wide-photo {
+            width: 100%;
+            max-width: 100%;
+            margin: 30px 0;
+        }
+
+        .journey-wide-photo img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 540px;
+            object-fit: contain;
+            border-radius: 7px;
+        }
+
+        .journey-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr)
+                                   minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+            margin-top: 35px;
+        }
+
+        .journey-split > * {
+            min-width: 0;
+        }
+
+        .journey-photo {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            margin: 0;
+        }
+
+        .journey-photo img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 360px;
+            object-fit: contain;
+            border-radius: 7px;
+        }
+
+        .journey-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            align-items: start;
+            margin-top: 35px;
+        }
+
+        .journey-gallery figure {
+            margin: 0;
+            min-width: 0;
+            width: 100%;
+        }
+
+        .journey-gallery img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: 340px;
+            object-fit: contain;
+            border-radius: 7px;
+            background: #EAEDE6;
+        }
+
+        .journey-gallery.singapore-gallery {
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .singapore-gallery img {
+            height: 420px;
+            object-fit: contain;
+        }
+
+        .journey-page figure a {
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .journey-page figcaption {
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: #586B68;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .journey-ending {
+            background: #E4EBE0;
+            padding: 45px;
+            margin: 20px 0 65px;
+            border-radius: 8px;
+        }
+
+        .journey-ending h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 25px;
+        }
+
+        .journey-back {
+            color: #37766C;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 800px) {
+
+            .journey-intro {
+                padding: 55px 0 30px;
+            }
+
+            .journey-chapter {
+                padding: 40px 0;
+            }
+
+            .journey-route {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .journey-split {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 25px;
+            }
+
+            .journey-gallery img {
+                height: 240px;
+            }
+
+            .singapore-gallery img {
+                height: 300px;
+            }
+
+            .journey-ending,
+            .journey-home-note {
+                padding: 25px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .journey-gallery {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .journey-gallery img {
+                height: auto;
+                max-height: 340px;
+            }
+
+        }
+
+    </style>
+
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="nav-container">
+
+        <a href="./" class="brand"
+           style="font-size:1.2rem;letter-spacing:-0.03em;">
+            Giorgi Svanidze<span>.</span>
+        </a>
+
+        <a href="./" class="journey-back">
+            ← Back to home
+        </a>
+
+    </div>
+
+</header>
+
+<main class="journey-page">
+
+    <section class="journey-intro">
+
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+
+        <h1>Four countries. A lot of memories.</h1>
+
+        <p>
+
+            If someone had told me a few years ago
+            that I would end up studying chemical
+            engineering in Cleveland, working with
+            polymers in a laboratory, and collecting
+            marine samples before sunrise in Singapore,
+            I probably wouldn't have believed them.
+
+        </p>
+
+        <p>
+
+            I grew up in Telavi, Georgia, and since
+            then, life has taken me to quite a few
+            different places. Each has introduced
+            me to new people, new questions, and
+            different ways of looking at the world.
+
+        </p>
+
+        <p>
+
+            This is a little collection of those
+            places and some of the memories
+            I have made along the way.
+
+        </p>
+
+    </section>
+
+    <div class="journey-route">
+
+        <div class="journey-stop">
+            <a href="#georgia">
+                <span class="journey-flag">🇬🇪</span>
+                <strong>Georgia</strong>
+                <small>Home</small>
+            </a>
+        </div>
+
+        <div class="journey-stop">
+            <a href="#armenia">
+                <span class="journey-flag">🇦🇲</span>
+                <strong>Armenia</strong>
+                <small>2021–2023</small>
+            </a>
+        </div>
+
+        <div class="journey-stop">
+            <a href="#cleveland">
+                <span class="journey-flag">🇺🇸</span>
+                <strong>United States</strong>
+                <small>2023–Present</small>
+            </a>
+        </div>
+
+        <div class="journey-stop">
+            <a href="#singapore">
+                <span class="journey-flag">🇸🇬</span>
+                <strong>Singapore</strong>
+                <small>2024 & 2026</small>
+            </a>
+        </div>
+
+    </div>
+
+    <section id="georgia" class="journey-chapter">
+
+        <p class="eyebrow">01 / GEORGIA</p>
+
+        <h2>Home will always be home.</h2>
+
+        <div class="journey-copy">
+
+            <p>
+
+                I grew up in Telavi, a city in
+                the Kakheti region of Georgia.
+                It is where my story began, where
+                my family is, and where so many of
+                my earliest memories come from.
+
+            </p>
+
+            <p>
+
+                Living in different countries has
+                made me appreciate home in ways
+                I probably didn't when I was younger.
+                There is something special about
+                returning to familiar places, hearing
+                your own language, and being around
+                the people who have known you
+                for most of your life.
+
+            </p>
+
+        </div>
+
+        <div class="journey-home-note">
+
+            <span lang="ka">საქართველო</span>
+
+            <p>
+                No matter where life takes me,
+                Georgia will always be home.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section id="armenia" class="journey-chapter">
+
+        <p class="eyebrow">
+            02 / ARMENIA · 2021–2023
+        </p>
+
+        <h2>My first adventure away from home.</h2>
+
+        <div class="journey-copy">
+
+            <p>
+
+                Moving to Armenia to attend UWC
+                Dilijan was my first experience
+                living and learning in such an
+                international community.
+
+            </p>
+
+            <p>
+
+                Suddenly, I was surrounded by people
+                from different parts of the world,
+                each with their own stories, traditions,
+                and perspectives.
+
+                Some of the most valuable things
+                I learned during those two years
+                happened outside the classroom.
+
+            </p>
+
+        </div>
+
+        <figure class="journey-wide-photo">
+
+            <a href="assets/images/journey/armenia/uwcd-day.jpg"
+               target="_blank" rel="noopener">
+
+                <img
+                    src="assets/images/journey/armenia/uwcd-day.jpg"
+                    alt="UWC Dilijan community gathering with national flags"
+                    loading="lazy">
+
+            </a>
+
+            <figcaption>
+                A little bit of the whole world
+                in one place. UWC Dilijan, Armenia.
+            </figcaption>
+
+        </figure>
+
+        <div class="journey-split">
+
+            <div>
+
+                <h3>One of my favorite memories.</h3>
+
+                <p>
+
+                    Having my family there for my
+                    graduation meant so much to me.
+                    They had been part of the journey
+                    from the very beginning, and being
+                    able to share that moment with them
+                    made it even more special.
+
+                </p>
+
+                <p>
+
+                    UWC was the beginning of many
+                    things for me, and I will always
+                    be grateful for the people
+                    I met there.
+
+                </p>
+
+            </div>
+
+            <figure class="journey-photo">
+
+                <a href="assets/images/journey/armenia/family-uwcd-grad.jpg"
+                   target="_blank" rel="noopener">
+
+                    <img
+                        src="assets/images/journey/armenia/family-uwcd-grad.jpg"
+                        alt="With my family at UWC Dilijan graduation"
+                        loading="lazy">
+
+                </a>
+
+                <figcaption>
+                    Graduation with my family, 2023.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+    </section>
+
+    <section id="cleveland" class="journey-chapter">
+
+        <p class="eyebrow">
+            03 / UNITED STATES · 2023–PRESENT
+        </p>
+
+        <h2>Finding my direction.</h2>
+
+        <div class="journey-copy">
+
+            <p>
+
+                In 2023, I moved to Cleveland to
+                study Chemical and Biomolecular
+                Engineering at Case Western
+                Reserve University.
+
+            </p>
+
+            <p>
+
+                My undergraduate years have been
+                about figuring out what I genuinely
+                enjoy doing. Through classes, research,
+                campus jobs, and the people I have
+                met, I gradually found my interests
+                in biology, materials, and engineering.
+
+            </p>
+
+            <p>
+
+                Becoming an Orientation Leader was
+                also a meaningful experience for me.
+                After having been the new international
+                student trying to figure everything out,
+                it was nice to be on the other side
+                and help welcome new students
+                into the community.
+
+            </p>
+
+        </div>
+
+        <div class="journey-gallery">
+
+            <figure>
+
+                <a href="assets/images/journey/cleveland/cwru.jpg"
+                   target="_blank" rel="noopener">
+
+                    <img
+                        src="assets/images/journey/cleveland/cwru.jpg"
+                        alt="Case Western Reserve University campus in autumn"
+                        loading="lazy">
+
+                </a>
+
+                <figcaption>
+                    Autumn on campus in Cleveland.
+                </figcaption>
+
+            </figure>
+
+            <figure>
+
+                <a href="assets/images/journey/cleveland/cwru-orientation.jpg"
+                   target="_blank" rel="noopener">
+
+                    <img
+                        src="assets/images/journey/cleveland/cwru-orientation.jpg"
+                        alt="Orientation Leaders during CWRU Discover Week"
+                        loading="lazy">
+
+                </a>
+
+                <figcaption>
+                    Discover Week with fellow
+                    Orientation Leaders.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <div class="button-group"
+             style="margin-top:30px;">
+
+            <a href="research/ishida.html"
+               class="button secondary">
+                My first research experience →
+            </a>
+
+        </div>
+
+    </section>
+
+    <section id="singapore" class="journey-chapter">
+
+        <p class="eyebrow">
+            04 / SINGAPORE · 2024 & 2026
+        </p>
+
+        <h2>A place that became home.</h2>
+
+        <div class="journey-copy">
+
+            <p>
+
+                Singapore holds a very special
+                place in my heart.
+
+                I first went to Nanyang Technological
+                University as an exchange student
+                in 2024, and returned in 2026 for
+                another exchange, this time combining
+                coursework with research at SCELSE.
+
+            </p>
+
+            <p>
+
+                I never expected that my undergraduate
+                years would include early-morning
+                marine fieldwork, exploring tropical
+                coastal environments, or working
+                alongside researchers from so many
+                different backgrounds.
+
+            </p>
+
+            <p>
+
+                As much as I enjoyed the academic
+                and research experiences, it was
+                the people, friendships, and little
+                everyday moments that made Singapore
+                so difficult to leave.
+
+                I am really glad I had the chance
+                to go back.
+
+            </p>
+
+        </div>
+
+        <div class="journey-gallery singapore-gallery">
+
+            <figure>
+
+                <a href="assets/images/journey/singapore/ntu-jumping.jpg"
+                   target="_blank" rel="noopener">
+
+                    <img
+                        src="assets/images/journey/singapore/ntu-jumping.jpg"
+                        alt="Jumping beside the Nanyang Technological University entrance sign"
+                        loading="lazy">
+
+                </a>
+
+                <figcaption>
+                    At NTU, one of my favorite
+                    places in the world.
+                </figcaption>
+
+            </figure>
+
+            <figure>
+
+                <a href="assets/images/journey/singapore/nbs-jump.jpg"
+                   target="_blank" rel="noopener">
+
+                    <img
+                        src="assets/images/journey/singapore/nbs-jump.jpg"
+                        alt="Jumping outside Wee Cho Yaw Plaza at NTU"
+                        loading="lazy">
+
+                </a>
+
+                <figcaption>
+                    Clearly, I was quite happy
+                    to be there.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <div class="button-group"
+             style="margin-top:30px;">
+
+            <a href="research/scelse.html"
+               class="button primary">
+                Explore my Singapore research →
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="journey-ending">
+
+        <p class="eyebrow">WHAT COMES NEXT?</p>
+
+        <h2>Still figuring things out.</h2>
+
+        <p>
+
+            I don't have everything figured out yet.
+            There are still so many things I want
+            to learn, places I want to explore,
+            and questions I want to investigate.
+
+        </p>
+
+        <p>
+
+            Looking back at these photographs
+            makes me realize how fortunate I have
+            been to meet so many wonderful people
+            and experience so many different things.
+
+            I am excited to see where life
+            takes me next.
+
+        </p>
+
+        <p>
+            For now, I'm enjoying the journey.
+        </p>
+
+        <div class="button-group">
+
+            <a href="acknowledgments.html"
+               class="button secondary">
+                A little thank you ♡
+            </a>
+
+            <a href="./"
+               class="button secondary">
+                Back to home
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <p>© 2026 Giorgi Svanidze</p>
+
+        <a href="./">Back to homepage ↑</a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

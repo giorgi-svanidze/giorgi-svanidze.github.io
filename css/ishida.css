@@ -1,0 +1,145 @@
+
+.ishida-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr)
+                           minmax(0, 1fr);
+    gap: 65px;
+    align-items: center;
+    padding-block: 75px;
+}
+
+.ishida-intro {
+    min-width: 0;
+}
+
+.ishida-intro h1 {
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+.ishida-cover {
+    width: 100%;
+    max-width: 310px;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+.ishida-cover img {
+    display: block;
+    width: 100%;
+    max-width: 310px;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 7px;
+}
+
+.ishida-cover figcaption {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 12px;
+}
+
+.ishida-meta {
+    display: grid;
+    gap: 18px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.ishida-meta small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.ishida-meta strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.ishida-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.ishida-gallery figure {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+}
+
+.ishida-gallery a {
+    display: block;
+}
+
+.ishida-gallery img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background: #EAE6DE;
+    border-radius: 6px;
+    cursor: zoom-in;
+}
+
+.ishida-gallery figcaption {
+    padding-block: 18px;
+}
+
+.ishida-gallery h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+.ishida-gallery p {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.ishida-tags {
+    margin-top: 30px;
+}
+
+@media (max-width: 800px) {
+
+    .ishida-hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 45px;
+        gap: 30px;
+    }
+
+    .ishida-cover {
+        max-width: 260px;
+    }
+
+    .ishida-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ishida-gallery img {
+        height: 260px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .ishida-gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ishida-gallery img {
+        height: 300px;
+    }
+
+}
+
