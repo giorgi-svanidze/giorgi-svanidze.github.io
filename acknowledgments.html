@@ -17,6 +17,72 @@
     <link rel="stylesheet" href="css/thanks.css">
 
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<style id="memories-gallery-style">
+#favorite-memories {
+    margin: 48px 0 56px;
+    max-width: 100%;
+}
+
+#favorite-memories h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    letter-spacing: -0.035em;
+    margin: 12px 0 28px;
+}
+
+.memories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.memories-grid a {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #E4EAE1;
+}
+
+.memories-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.memories-grid a:hover img {
+    transform: scale(1.035);
+}
+
+.memories-caption {
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    color: #586B68;
+    margin-top: 22px;
+}
+
+@media (max-width: 700px) {
+    .memories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    #favorite-memories {
+        margin: 36px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .memories-grid img {
+        transition: none;
+    }
+}
+</style>
+
 </head>
 
 <body>
@@ -228,6 +294,56 @@
             I hope you all know how much I appreciate you.
 
         </p>
+
+<div id="favorite-memories">
+    <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+    <h2>Some of my favorite moments.</h2>
+
+    <div class="memories-grid">
+
+        <a href="assets/images/memories/grandmas-and-sister.jpg"
+           target="_blank" rel="noopener">
+            <img src="assets/images/memories/grandmas-and-sister.jpg"
+                 alt="A happy family celebration" loading="lazy">
+        </a>
+
+        <a href="assets/images/memories/friends.jpg"
+           target="_blank" rel="noopener">
+            <img src="assets/images/memories/friends.jpg"
+                 alt="A sunny day outdoors with friends" loading="lazy">
+        </a>
+
+        <a href="assets/images/memories/eddie.jpg"
+           target="_blank" rel="noopener">
+            <img src="assets/images/memories/eddie.jpg"
+                 alt="A favorite museum memory" loading="lazy">
+        </a>
+
+        <a href="assets/images/memories/orientation-guardians-game.jpg"
+           target="_blank" rel="noopener">
+            <img src="assets/images/memories/orientation-guardians-game.jpg"
+                 alt="A wonderful evening with friends" loading="lazy">
+        </a>
+
+        <a href="assets/images/memories/mom-and-sister.jpg"
+           target="_blank" rel="noopener">
+            <img src="assets/images/memories/mom-and-sister.jpg"
+                 alt="A special moment with family" loading="lazy">
+        </a>
+
+        <a href="assets/images/memories/friends-orientation.jpg"
+           target="_blank" rel="noopener">
+            <img src="assets/images/memories/friends-orientation.jpg"
+                 alt="Happy memories from orientation" loading="lazy">
+        </a>
+
+    </div>
+
+    <p class="memories-caption">
+        A few of my favorite memories with some of my favorite people. ♡
+    </p>
+</div>
+
 
     </section>
 
